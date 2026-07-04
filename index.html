@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Women Safety & Emergency Alert System</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="auth-shell">
+  <!-- Left brand panel -->
+  <div class="auth-side">
+    <div class="radar"></div>
+    <div class="brand"><span class="dot"></span> SHE-SAFE</div>
+    <div>
+      <h1>One tap. <span>Help on the way.</span></h1>
+      <p class="tag">A campus-grade emergency alert platform — live GPS, one-tap SOS, trusted contacts, and instant location sharing when it matters most.</p>
+      <div class="stat-row" style="margin-top:36px;">
+        <div class="stat"><b>&lt;2s</b><span>Alert dispatch</span></div>
+        <div class="stat"><b>5</b><span>Trusted contacts</span></div>
+        <div class="stat"><b>24/7</b><span>Location tracking</span></div>
+      </div>
+    </div>
+    <p style="color:var(--text-faint); font-size:12px; position:relative; z-index:1;">Built with Spring Boot · MySQL · REST APIs</p>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to access your dashboard and emergency tools.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="register.html">Create one</a></p>
+      <p class="auth-switch">Admin? <a href="admin.html">Go to Admin Panel</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

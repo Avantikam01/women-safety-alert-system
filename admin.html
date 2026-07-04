@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — SHE-SAFE</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== Admin Login ===================== -->
+<div class="auth-shell" id="adminLoginView">
+  <div class="auth-side">
+    <div class="radar"></div>
+    <div class="brand"><span class="dot"></span> SHE-SAFE / ADMIN</div>
+    <div>
+      <h1>Control room for <span>campus safety.</span></h1>
+      <p class="tag">Monitor registered users, review live SOS alerts, and moderate records from a single console.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <h2>Admin Sign In</h2>
+      <p class="sub">Restricted access — administrators only.</p>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" placeholder="admin" required>
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="adminLoginBtn">Sign In</button>
+        <div class="form-msg" id="adminFormMsg"></div>
+      </form>
+      <p class="auth-switch">Default: <b>admin</b> / <b>Admin@123</b></p>
+      <p class="auth-switch"><a href="index.html">← Back to user login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Admin Dashboard ===================== -->
+<div class="dash-layout hidden" id="adminDashboardView">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> SHE-SAFE / ADMIN</div>
+    <a href="#" class="active" onclick="showAdminTab('users')"><span class="icon">👥</span> Registered Users</a>
+    <a href="#" onclick="showAdminTab('alerts')"><span class="icon">🚨</span> All SOS Alerts</a>
+    <div class="sidebar-footer">
+      <button class="btn-logout btn-block" onclick="adminLogout()">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- Users Tab -->
+    <div id="usersTab">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">DIRECTORY</p>
+          <h1>Registered Users</h1>
+          <p>All users signed up on the platform.</p>
+        </div>
+        <input type="text" id="userSearchInput" placeholder="Search by name, email, or phone..."
+               style="background:var(--bg-panel); border:1px solid var(--border-subtle); color:var(--text-primary); padding:10px 14px; border-radius:8px; width:280px;">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Blood Group</th><th>Joined</th><th>Action</th></tr>
+          </thead>
+          <tbody id="usersBody"><tr><td colspan="7" class="muted">Loading users...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Alerts Tab -->
+    <div id="alertsTab" class="hidden">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">LIVE FEED</p>
+          <h1>All SOS Alerts</h1>
+          <p>Every emergency alert triggered across the platform.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>User</th><th>Date/Time</th><th>Coordinates</th><th>Map</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="alertsBody"><tr><td colspan="7" class="muted">Loading alerts...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

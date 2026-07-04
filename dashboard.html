@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — SHE-SAFE</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> SHE-SAFE</div>
+    <a href="dashboard.html" class="active"><span class="icon">⌂</span> Dashboard</a>
+    <a href="contacts.html"><span class="icon">☎</span> Emergency Contacts</a>
+    <a href="history.html"><span class="icon">☰</span> Alert History</a>
+    <div class="sidebar-footer">
+      <button class="btn-logout btn-block" onclick="logout()">Log Out</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow" id="greetingEyebrow">STATUS: SAFE</p>
+        <h1 id="greetingName">Welcome back</h1>
+        <p id="greetingDate"></p>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="grid grid-4" style="margin-bottom:24px;">
+      <div class="card metric-card">
+        <div class="label">Emergency Contacts</div>
+        <div class="value" id="statContacts">0</div>
+        <div class="muted">of 5 max</div>
+      </div>
+      <div class="card metric-card">
+        <div class="label">Alerts Sent</div>
+        <div class="value" id="statAlerts">0</div>
+        <div class="muted">all time</div>
+      </div>
+      <div class="card metric-card">
+        <div class="label">Blood Group</div>
+        <div class="value" id="statBlood">-</div>
+        <div class="muted">on medical record</div>
+      </div>
+      <div class="card metric-card">
+        <div class="label">Account Since</div>
+        <div class="value" id="statSince" style="font-size:18px;">-</div>
+        <div class="muted">member</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="align-items: start;">
+      <!-- SOS Panel -->
+      <div class="sos-panel">
+        <p class="eyebrow" style="margin-bottom:14px;">EMERGENCY</p>
+        <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">SOS</button>
+        <p class="sos-caption">Press and hold peace of mind. One tap captures your live GPS location and logs an emergency alert instantly.</p>
+        <p class="sos-status" id="sosStatus"></p>
+      </div>
+
+      <!-- Live location -->
+      <div class="card">
+        <h3>Your Live Location</h3>
+        <p class="muted" style="margin-bottom:14px;">Fetched via the browser Geolocation API</p>
+        <div id="map"></div>
+        <div class="map-link-box" id="mapLinkBox">Click "Locate Me" to fetch your coordinates</div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:12px;" onclick="locateMe()">📍 Locate Me</button>
+      </div>
+    </div>
+
+    <!-- Nearby police stations -->
+    <div class="card" style="margin-top:24px;">
+      <h3>Nearby Police Stations</h3>
+      <p class="muted" style="margin-bottom:14px;">Powered by OpenStreetMap Overpass API</p>
+      <div id="policeList" class="grid grid-3"></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/sos.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alert History — SHE-SAFE</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> SHE-SAFE</div>
+    <a href="dashboard.html"><span class="icon">⌂</span> Dashboard</a>
+    <a href="contacts.html"><span class="icon">☎</span> Emergency Contacts</a>
+    <a href="history.html" class="active"><span class="icon">☰</span> Alert History</a>
+    <div class="sidebar-footer">
+      <button class="btn-logout btn-block" onclick="logout()">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">TIMELINE</p>
+        <h1>Alert History</h1>
+        <p>Every SOS alert you've triggered, with location & timestamp.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Coordinates</th>
+            <th>Location Link</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="5" class="muted">Loading alert history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

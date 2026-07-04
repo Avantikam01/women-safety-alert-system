@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Contacts — SHE-SAFE</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> SHE-SAFE</div>
+    <a href="dashboard.html"><span class="icon">⌂</span> Dashboard</a>
+    <a href="contacts.html" class="active"><span class="icon">☎</span> Emergency Contacts</a>
+    <a href="history.html"><span class="icon">☰</span> Alert History</a>
+    <div class="sidebar-footer">
+      <button class="btn-logout btn-block" onclick="logout()">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">TRUSTED CIRCLE</p>
+        <h1>Emergency Contacts</h1>
+        <p>These people are notified when you trigger an SOS. Max 5 contacts.</p>
+      </div>
+      <button class="btn btn-primary" id="addContactBtn" onclick="openContactModal()">+ Add Contact</button>
+    </div>
+
+    <div id="contactsGrid" class="grid grid-3"></div>
+  </main>
+</div>
+
+<!-- Add/Edit Contact Modal -->
+<div class="modal-overlay hidden" id="contactModalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Add Emergency Contact</h3>
+    <form id="contactForm">
+      <input type="hidden" id="contactId">
+      <div class="field">
+        <label for="contactName">Full name</label>
+        <input type="text" id="contactName" placeholder="e.g. Mom" required>
+      </div>
+      <div class="field">
+        <label for="contactPhone">Phone number</label>
+        <input type="tel" id="contactPhone" placeholder="9876543210" pattern="[0-9]{10}" required>
+      </div>
+      <div class="field">
+        <label for="contactRelationship">Relationship</label>
+        <select id="contactRelationship">
+          <option value="Parent">Parent</option>
+          <option value="Sibling">Sibling</option>
+          <option value="Friend">Friend</option>
+          <option value="Relative">Relative</option>
+          <option value="Guardian">Guardian</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeContactModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveContactBtn">Save Contact</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/contacts.js"></script>
+</body>
+</html>
