@@ -3,7 +3,7 @@
    Change BASE_URL if your backend runs on a different host/port.
    ========================================================================== */
 
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = "http://localhost:8081/api";
 
 const Session = {
   setToken(token) { localStorage.setItem("wsas_token", token); },
@@ -47,7 +47,7 @@ async function apiCall(path, { method = "GET", body = null, auth = true } = {}) 
       body: body ? JSON.stringify(body) : null
     });
   } catch (networkErr) {
-    throw new Error("Cannot reach the server. Is the backend running on port 8080?");
+    throw new Error("Cannot reach the server. Is the backend running on port 8081?");
   }
 
   let data = null;
@@ -96,4 +96,13 @@ function formatDateTime(isoString) {
 function initials(name) {
   if (!name) return "?";
   return name.trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+}
+/* ---------------- Logout ---------------- */
+function logout() {
+  Session.clear();
+  showToast("Logged out successfully");
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 500);
 }
